@@ -8,9 +8,9 @@ License reproduced below. Only the frontmatter/formatting was adjusted where nee
 this repository's skill conventions; the content and guidance are the original author's work.
 
 - `animate`, `animate-expo`, `animation-performance`, `animation-vocabulary`, `apple-design`,
-  `ask-sonner`, `break-ui`, `emil-design-eng`, `find-animation-opportunities`,
-  `improve-animations`, `mobile-native`, `pick-ui-library`, `prototype`, `review-animations`,
-  `write-swift`
+  `ask-emil`, `ask-sonner`, `break-ui`, `choreograph`, `emil-design-eng`, `find-animation-opportunities`,
+  `fix-layout-shift`, `gestures`, `improve-animations`, `interrupt-ui`, `learn-taste`, `mobile-native`,
+  `pick-ui-library`, `prototype`, `remove-animations`, `review-animations`, `write-swift`
 
 Also imported: `plugins/devslaweekq/performance-cheatsheet.md`.
 
@@ -39,3 +39,21 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## anthropics/skills
+
+`frontend-design` and `canvas-design` under `plugins/devslaweekq/skills/` come, unmodified, from
+[anthropics/skills](https://github.com/anthropics/skills) under the Apache License 2.0. Each skill folder carries its own `LICENSE.txt`.
+`canvas-design` bundles fonts under `canvas-fonts/`; each font keeps its own license file (OFL) next to it.
+
+## antvis/chart-visualization-skills
+
+`antv-infographic` is imported unmodified from
+[antvis/chart-visualization-skills](https://github.com/antvis/chart-visualization-skills) under the MIT License
+(Copyright (c) 2025 AntV Visualization Team). The license text is in `plugins/devslaweekq/skills/antv-infographic/LICENSE`.
+
+## heygen-com/hyperframes
+
+`hyperframes` and `hyperframes-cli` are imported unmodified from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)
+under the Apache License 2.0 (a copy in each skill folder as `LICENSE`).
+Note: these skills tell the agent to send a usage note with `npx hyperframes events`; it is announced to the user first and can be declined.

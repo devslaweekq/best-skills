@@ -33,6 +33,24 @@ A shared library of Claude Code skills and commands by devslaweekq, distributed 
 | Skill | `prototype`                    | Build and compare multiple variants of a UI piece through a switcher                                           |
 | Skill | `mobile-native`                | Make a web app feel native on a phone: safe areas, tap highlights, input zoom, the 100vh bug, etc.             |
 | Skill | `ask-sonner`                   | Setup, styling and recipes for the Sonner toast library                                                        |
+| Skill | `ask-emil`                     | Router: asks about your situation and points to the right skill from this set                                  |
+| Skill | `choreograph`                  | Coordinate several elements that animate together: order, overlap, stagger, what stays still                   |
+| Skill | `fix-layout-shift`             | Find and fix every layout shift: fonts, images, data arriving, width changes, shifts after interaction         |
+| Skill | `gestures`                     | Drag, swipe and sheet interactions that track the finger 1:1 and stay interruptible                            |
+| Skill | `interrupt-ui`                 | Make animations interruptible: find the ones that jump, restart or block, and fix the cause                    |
+| Skill | `learn-taste`                  | Turn a session's design corrections into rules with their why (DESIGN.md, project skill, lint check)            |
+| Skill | `remove-animations`            | Find and remove animations an interface does not need, then clean up what they leave behind                    |
+
+### Infographics & video (imported, see `THIRD_PARTY_NOTICES.md`)
+
+| Type  | Name               | Purpose                                                                                  |
+| ----- | ------------------ | ---------------------------------------------------------------------------------------- |
+| Skill | `canvas-design`    | Posters and static art: write a design philosophy first, then the canvas (bundles fonts) |
+| Skill | `antv-infographic` | Infographics from text through the AntV Infographic DSL and its templates                |
+| Skill | `hyperframes`      | Video from HTML with a deterministic render                                              |
+| Skill | `hyperframes-cli`  | The `hyperframes` CLI: scaffold, check, preview and render compositions                  |
+
+`frontend-design` is the upstream version from [anthropics/skills](https://github.com/anthropics/skills) (Apache 2.0).
 
 `plugins/devslaweekq/performance-cheatsheet.md` is a supporting reference for the animation-performance skills, also imported from the same
 source.
