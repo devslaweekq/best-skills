@@ -18,14 +18,14 @@ write a small `labels.json` in that language (keys are listed in `LABELS` at the
 ## Priority of requirements
 
 1. The university's or department's guideline or template, if the user gave one. It beats everything below.
-2. GOST 7.32-2017 profile B (below).
+2. The study-work profile below (GOST 7.32-2017 structure, margins 20/15/15/15 mm set by the user).
 3. For a letter or other official document, GOST R 7.0.97-2025 unless the task has its own rules.
 
 Look the value up in the `gost` skill references (`gost/references/layout-core.md` first) if it is not listed here. A value with no source is flagged and asked about, never invented.
 
-## Profile B values
+## Study-work profile values
 
-A4; margins 30 mm left, 15 right, 20 top, 20 bottom; Times New Roman, black, 14 pt (12 pt or more is allowed); line spacing 1.5; first-line
+A4; margins 20 mm left, 15 right, 15 top, 15 bottom (the user's study-work profile, `--profile U` of the gost acceptance script; the GOST 7.32 values 30/15/20/20 are profile B); Times New Roman, black, 12-14 pt for the body text (14 pt by default); line spacing 1.5; first-line
 indent 1.25 cm; justified; bold only in headings; page number bottom centre, none on the title page (the page still counts); structural
 elements (contents, introduction, conclusion, references) centred, upper case, no full stop, each on a new page; sections `1 Title`,
 subsections `1.1 Title`, sections start on a new page; table of contents as a real `TOC` field; figure caption below the figure, table
@@ -39,7 +39,7 @@ caption above the table, both with a numbered label and an em dash; sources per 
    `python -I scripts/build_docx.py work.md --out out/ --author "Real Name" [--lang en-US --labels labels.json]`
    (needs `python-docx` and `lxml`, for example in a `uv` venv). To change the result, change the Markdown or the script and rebuild.
 3. Check: `python -I scripts/check_docx.py out/work.docx` (quick layout and metadata check; every line must PASS), then, for a formal audit,
-   `python -I ../gost/scripts/gost_acceptance.py out/work.docx --profile B --type generic [--labels labels.json]`. Explain any FAIL to the user.
+   `python -I ../gost/scripts/gost_acceptance.py out/work.docx --profile U --type generic [--labels labels.json]`. Explain any FAIL to the user.
 4. Title page: anything unknown (ministry, university, faculty, department, subject, student, group, teacher, city) stays as a visible
    `[placeholder]`.
 5. The table of contents field is marked dirty; Word fills page numbers on open (Ctrl+A, F9 if needed). Do not set `updateFields`.

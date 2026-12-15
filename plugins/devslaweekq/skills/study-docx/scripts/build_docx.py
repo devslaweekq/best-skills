@@ -23,7 +23,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 
 FONT, SIZE = "Times New Roman", 14
-MARGINS_MM = dict(left=30, right=15, top=20, bottom=20)
+MARGINS_MM = dict(left=20, right=15, top=15, bottom=15)  # user profile; body font 12-14 pt, default 14
 INDENT_CM = 1.25
 YEAR = dt.date.today().year
 LABELS = dict(

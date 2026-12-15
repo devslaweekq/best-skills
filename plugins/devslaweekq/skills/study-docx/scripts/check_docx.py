@@ -1,4 +1,4 @@
-"""Check a .docx against GOST 7.32-2017 layout (profile B) and basic metadata hygiene. Read-only.
+"""Check a .docx against GOST 7.32-2017 layout (study-work profile) and basic metadata hygiene. Read-only.
 
 Usage: python -I check_docx.py file.docx [--min-pt 12]
 Needs: python-docx, lxml. Exit code 1 if any check fails. Language-independent: it reads styles, fields and properties only.
@@ -19,10 +19,10 @@ def main(path, min_pt):
     mm = lambda v: round(v / 36000, 1)
     ok("A4 page", (mm(s.page_width), mm(s.page_height)) == (210.0, 297.0), f"{mm(s.page_width)}x{mm(s.page_height)} mm")
     m = tuple(mm(x) for x in (s.left_margin, s.right_margin, s.top_margin, s.bottom_margin))
-    ok("margins 30/15/20/20 mm", all(abs(a - b) < 0.6 for a, b in zip(m, (30, 15, 20, 20))), str(m))
+    ok("margins 20/15/15/15 mm", all(abs(a - b) < 0.6 for a, b in zip(m, (20, 15, 15, 15))), str(m))
     n = doc.styles["Normal"]; pf = n.paragraph_format
     ok("body font Times New Roman", n.font.name == "Times New Roman", str(n.font.name))
-    ok(f"body size >= {min_pt} pt", n.font.size and n.font.size.pt >= min_pt, str(n.font.size and n.font.size.pt))
+    ok(f"body size {min_pt}-14 pt", n.font.size and min_pt <= n.font.size.pt <= 14, str(n.font.size and n.font.size.pt))
     ok("line spacing 1.5", pf.line_spacing == 1.5, str(pf.line_spacing))
     ok("first-line indent 1.25 cm", pf.first_line_indent and abs(pf.first_line_indent.cm - 1.25) < 0.02, str(pf.first_line_indent and pf.first_line_indent.cm))
     ok("body justified", pf.alignment is not None and int(pf.alignment) == 3)

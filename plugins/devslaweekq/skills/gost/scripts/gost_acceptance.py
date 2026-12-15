@@ -237,6 +237,13 @@ PROFILES = {
         "page_number": "footer",
         "caps_headings": True,
     },
+    "U": {
+        "name": "university study work (margins 20/15/15/15 mm, font 12-14 pt)",
+        "margins": (20, 15, 15, 15),
+        "font_min": 12, "font_max": 14,
+        "page_number": "footer",
+        "caps_headings": True,
+    },
 }
 
 # Formula number cell: "(1)", "(1.2)", "(A.1)"
@@ -296,8 +303,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     ap = argparse.ArgumentParser(
         description="Mechanical DOCX acceptance against GOST layout profiles.")
     ap.add_argument("docx", help="document file")
-    ap.add_argument("--profile", choices=("A", "B"), default="B",
-                    help="layout profile: A - GOST R 7.0.11, B - GOST 7.32 "
+    ap.add_argument("--profile", choices=("A", "B", "U"), default="B",
+                    help="layout profile: A - GOST R 7.0.11, U - university study work 20/15/15/15 mm, B - GOST 7.32 "
                          "(default B)")
     ap.add_argument("--type", dest="doctype", default="generic",
                     choices=tuple(MUST_HEADINGS),
