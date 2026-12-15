@@ -36,7 +36,7 @@ caption above the table, both with a numbered label and an em dash; sources per 
 1. Write the work as Markdown: front-matter with `title:` and `keywords:` (three or more real topical tags, semicolon-separated), then `##`
    for structural elements and numbered sections, `###` for subsections.
 2. Build only with the script, never by hand in Word:
-   `python -I scripts/build_docx.py work.md --out out/ --author "Real Name" [--lang en-EN --labels labels.json]`
+   `python -I scripts/build_docx.py work.md --out out/ --author "Real Name" [--lang en-US --labels labels.json]`
    (needs `python-docx` and `lxml`, for example in a `uv` venv). To change the result, change the Markdown or the script and rebuild.
 3. Check: `python -I scripts/check_docx.py out/work.docx` (quick layout and metadata check; every line must PASS), then, for a formal audit,
    `python -I ../gost/scripts/gost_acceptance.py out/work.docx --profile B --type generic [--labels labels.json]`. Explain any FAIL to the user.

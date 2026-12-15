@@ -1,13 +1,13 @@
 """Build a study work from Markdown into .docx per GOST 7.32-2017 layout (profile B).
 
-Usage:  python -I build_docx.py work.md [--out DIR] [--year YYYY] [--author "Name"] [--lang en-EN] [--labels labels.json]
+Usage:  python -I build_docx.py work.md [--out DIR] [--year YYYY] [--author "Name"] [--lang en-US] [--labels labels.json]
 Needs: python-docx, lxml.
 
 Input front-matter: `title:` (required), `keywords:` (semicolon-separated, 3+ real topical tags), `subject:` (optional).
 Body: `##` = structural element (names listed in labels "structural") or numbered section, `###` = subsection, `*text*` = italic.
 Language: all fixed words (title page, contents heading, structural names, placeholders) come from LABELS below, in English by default.
 For a document in another language pass --labels with a JSON file that overrides any of those keys, written in the document's language,
-and --lang with the matching tag (for example en-EN). Nothing language-specific is hard-coded here.
+and --lang with the matching tag (for example en-US). Nothing language-specific is hard-coded here.
 All layout values are constants; never hand-edit the docx, rebuild instead.
 Title page: details that are unknown (university, student, teacher...) stay as visible [placeholders].
 Metadata is real: created = mtime of the source, modified = build time, revision = number of builds,
