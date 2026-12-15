@@ -55,9 +55,7 @@ const puppeteerEntry = trustedPackageEntry("puppeteer-core", {
 });
 if (!puppeteerEntry) {
   const looked = searchedFolders().join(" and ");
-  console.error(
-    `bake-basemap needs puppeteer-core and found none in ${looked}. ${NEEDS_PUPPETEER}`,
-  );
+  console.error(`bake-basemap needs puppeteer-core and found none in ${looked}. ${NEEDS_PUPPETEER}`);
   process.exit(1);
 }
 const puppeteer = await importEntry(puppeteerEntry);
@@ -134,17 +132,14 @@ for (const [k, v] of Object.entries({
   ...(FROM ? { "FROM.lng": FROM[0], "FROM.lat": FROM[1] } : {}),
 }))
   if (!Number.isFinite(v))
-    throw new Error(
-      `bad numeric env: ${k}=${v} — check CENTER="lng,lat" / ZSTART / ZEND / FPS / DUR`,
-    );
+    throw new Error(`bad numeric env: ${k}=${v} — check CENTER="lng,lat" / ZSTART / ZEND / FPS / DUR`);
 
 // IMPORTANT: tileSize:256 matches Esri/CARTO raster endpoints. MapLibre's INTERNAL world width is
 // 512·2^zoom regardless — a 512px (@2x/retina/vector) tile source needs tileSize:512 or every zoom
 // level is off by one. Keep 256 for these raster sources.
 const TILES =
   {
-    satellite:
-      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    satellite: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
     dark: "https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png",
     light: "https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png",
   }[STYLE] || STYLE; // STYLE may also be a raw {z}/{x}/{y} template
@@ -205,7 +200,7 @@ function mainland(f){
   var nf={type:"Feature",properties:f.properties,geometry:{type:"MultiPolygon",coordinates:kept}}; nf.__anchorRing=anchor[0]; return nf;
 }
 function lonSpan(f){ var mn=1e9,mx=-1e9; (f.geometry.type==="Polygon"?[f.geometry.coordinates]:f.geometry.coordinates).forEach(function(poly){poly[0].forEach(function(c){if(c[0]<mn)mn=c[0];if(c[0]>mx)mx=c[0];});}); return mx-mn; }
-// ANTIMERIDIAN unwrap (Russia/Fiji/NZ): make all lon contiguous around the camera-center ref so a
+// ANTIMERIDIAN unwrap (e.g. Fiji/NZ): make all lon contiguous around the camera-center ref so a
 // feature touching ±180° doesn't smear when map.project() runs per-vertex (mercatorX is linear and
 // accepts out-of-range lon, so 181 sits just east of center, not far-west at -179). Mutates in place;
 // __anchorRing shares the same arrays so it's covered.
@@ -286,8 +281,7 @@ try {
       clip: { x: 0, y: 0, width: 1920, height: 1080 },
       optimizeForSpeed: true,
     });
-    if (p >= HOLD && !coords && COUNTRIES.length)
-      coords = await page.evaluate(() => window.__project()); // capture at first hold frame
+    if (p >= HOLD && !coords && COUNTRIES.length) coords = await page.evaluate(() => window.__project()); // capture at first hold frame
     if (i % 20 === 0 || i === N - 1) {
       const per = (Date.now() - t0) / 1000 / (i + 1);
       console.log(

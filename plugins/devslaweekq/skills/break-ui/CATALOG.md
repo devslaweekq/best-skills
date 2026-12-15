@@ -71,7 +71,7 @@ Unbreakable strings: they have no spaces, so the browser has nowhere to wrap the
 | `0.1 + 0.2`                              | `0.30000000000000004` rendered raw                                             |
 | `142%` / `-3%`                           | Progress bars and meters past their bounds                                     |
 | `null` / `undefined` / `NaN`             | Rendered literally                                                             |
-| `1.284` in `de-DE` vs `1,284` in `en-US` | Locale formatting; hardcoded separators are wrong for half the world           |
+| `1.284` in `en-EN` vs `1,284` in `en-US` | Locale formatting; hardcoded separators are wrong for half the world           |
 | A value that changes live (`99` → `100`) | Width jump and jitter without `tabular-nums`                                   |
 
 ## Collections

@@ -54,6 +54,21 @@ SOFTWARE.
 
 ## heygen-com/hyperframes
 
-`hyperframes` and `hyperframes-cli` are imported unmodified from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)
+`hyperframes` and `hyperframes-cli` are imported from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)
 under the Apache License 2.0 (a copy in each skill folder as `LICENSE`).
+The only change: one geographic example in a code comment of `scripts/bake-basemap.mjs` was reworded.
 Note: these skills tell the agent to send a usage note with `npx hyperframes events`; it is announced to the user first and can be declined.
+
+## cyclomethane/gost-skills
+
+`gost` is imported unmodified from [cyclomethane/gost-skills](https://github.com/cyclomethane/gost-skills) (commit
+`f5e65298d0e684c4e208752e42d4ab6ede2ca27a`, 2026-09-16) under the MIT License (Copyright (c) 2026 cyclomethane). The license text is in
+`plugins/devslaweekq/skills/gost/LICENSE`. Its acceptance script only reads a .docx locally and makes no network calls.
+
+## cyclomethane/gost-skills
+
+`gost` is imported from [cyclomethane/gost-skills](https://github.com/cyclomethane/gost-skills) (commit `f5e65298d0e684c4e208752e42d4ab6ede2ca27a`,
+2026-09-16) under the MIT License (Copyright (c) 2026 cyclomethane). The upstream text was translated into English and the
+acceptance script was made language-neutral (labels in the document's language come from an optional `--labels` JSON file). The technical
+content is the original author's. The license text is in `plugins/devslaweekq/skills/gost/LICENSE`. The acceptance script only reads a .docx
+locally and makes no network calls.

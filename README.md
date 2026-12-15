@@ -38,7 +38,7 @@ A shared library of Claude Code skills and commands by devslaweekq, distributed 
 | Skill | `fix-layout-shift`             | Find and fix every layout shift: fonts, images, data arriving, width changes, shifts after interaction         |
 | Skill | `gestures`                     | Drag, swipe and sheet interactions that track the finger 1:1 and stay interruptible                            |
 | Skill | `interrupt-ui`                 | Make animations interruptible: find the ones that jump, restart or block, and fix the cause                    |
-| Skill | `learn-taste`                  | Turn a session's design corrections into rules with their why (DESIGN.md, project skill, lint check)            |
+| Skill | `learn-taste`                  | Turn a session's design corrections into rules with their why (DESIGN.md, project skill, lint check)           |
 | Skill | `remove-animations`            | Find and remove animations an interface does not need, then clean up what they leave behind                    |
 
 ### Infographics & video (imported, see `THIRD_PARTY_NOTICES.md`)
@@ -49,6 +49,13 @@ A shared library of Claude Code skills and commands by devslaweekq, distributed 
 | Skill | `antv-infographic` | Infographics from text through the AntV Infographic DSL and its templates                |
 | Skill | `hyperframes`      | Video from HTML with a deterministic render                                              |
 | Skill | `hyperframes-cli`  | The `hyperframes` CLI: scaffold, check, preview and render compositions                  |
+
+### Study documents
+
+| Type  | Name               | Purpose                                                                                                               |
+| ----- | ------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| Skill | `source-integrity` | Real sources only: facts from documents actually read, no invented quotes, pages, bibliography or personal data       |
+| Skill | `study-docx`       | Build and check a study work as .docx per GOST 7.32-2017 in the document's language, with real metadata (has scripts) |
 
 `frontend-design` is the upstream version from [anthropics/skills](https://github.com/anthropics/skills) (Apache 2.0).
 
